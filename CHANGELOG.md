@@ -1,5 +1,20 @@
 # Changelog
 
+## [9.0.2] - 2026-12-29
+
+### Security
+
+- API-07: the GraphQL HTTP response now uses the public message and status
+  registered in `ErrorHelper`. Unregistered errors return HTTP 500 with
+  `Internal server error`. The `data`, `errors`, code and public metadata
+  fields retain their existing structure.
+- Register client-facing HTTP messages with `ErrorHelper::error()` and keep
+  internal diagnostics in redacted application logs. This change applies to
+  `Response::setErrorContent()`. GraphQL execution errors formatted by the
+  dispatcher are unchanged.
+- Require `redound/phalcon-api ^7.0.1` so the API HTTP response also includes
+  the API-07 fix.
+
 ## [9.0.1] - 2026-10-15
 
 ### Changed
@@ -249,5 +264,6 @@ The existing scalar types and several `ModelCollection` methods still emit PHP
 suite or syntax checks; applications must keep PHP diagnostic output out of
 public production responses.
 
+[9.0.2]: https://github.com/redound/phalcon-graphql/compare/v9.0.1...v9.0.2
 [9.0.1]: https://github.com/redound/phalcon-graphql/compare/v9.0.0...v9.0.1
 [9.0.0]: https://github.com/redound/phalcon-graphql/compare/v8.0.2...v9.0.0

@@ -8,12 +8,12 @@ model queries and mutations, and extensible plugins.
 - PHP 8.4 or newer.
 - Phalcon 5 or newer.
 - `webonyx/graphql-php` 15.32.3 or newer within the 15.x line.
-- `redound/phalcon-api` 7.x.
+- `redound/phalcon-api` 7.0.1 or newer within the 7.x line.
 
 ## Installation
 
 ```sh
-composer require redound/phalcon-graphql:^9.0.1
+composer require redound/phalcon-graphql:^9.0.2
 ```
 
 ## Releases and migration

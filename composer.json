@@ -1,12 +1,12 @@
 {
     "name": "redound/phalcon-graphql",
     "description": "Phalcon GraphQL Library",
-    "version": "9.0.1",
+    "version": "9.0.2",
     "require": {
         "php": ">=8.4",
         "ext-phalcon": ">=5.0.0",
         "webonyx/graphql-php": "^15.32.3",
-        "redound/phalcon-api": "^7.0.0"
+        "redound/phalcon-api": "^7.0.1"
     },
     "authors": [
         {

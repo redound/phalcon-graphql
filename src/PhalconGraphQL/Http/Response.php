@@ -10,30 +10,17 @@ class Response extends \PhalconApi\Http\Response
 {
     public function setErrorContent(\Exception $e, $developerInfo = false)
     {
-        /** @var Request $request */
-        $request = $this->getDI()->get(Services::REQUEST);
-
-        /** @var \PhalconApi\Helpers\ErrorHelper $errorHelper */
-        $errorHelper = $this->getDI()->has(Services::ERROR_HELPER) ? $this->getDI()->get(Services::ERROR_HELPER) : null;
+        $di = $this->getDI();
+        /** @var \PhalconApi\Helpers\ErrorHelper|null $errorHelper */
+        $errorHelper = $di->has(Services::ERROR_HELPER) ? $di->get(Services::ERROR_HELPER) : null;
 
         $errorCode = $e->getCode();
-        $statusCode = 500;
-        $message = $e->getMessage();
-
-        if ($errorHelper && $errorHelper->has($errorCode)) {
-
-            $defaultMessage = $errorHelper->get($errorCode);
-
-            $statusCode = $defaultMessage['statusCode'];
-
-            if (!$message) {
-                $message = $defaultMessage['message'];
-            }
-        }
+        $definition = $errorHelper?->get($errorCode);
+        $statusCode = $definition['statusCode'] ?? 500;
 
         $error = [
             'code' => $errorCode,
-            'message' => $message ?: 'Unspecified error',
+            'message' => $definition['message'] ?? 'Internal server error',
         ];
 
         if ($e instanceof Exception && $e->getUserInfo() != null) {
@@ -42,6 +29,8 @@ class Response extends \PhalconApi\Http\Response
 
         if ($developerInfo === true) {
 
+            /** @var Request $request */
+            $request = $di->get(Services::REQUEST);
             $developerResponse = [
                 'file' => $e->getFile(),
                 'line' => $e->getLine(),
